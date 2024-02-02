@@ -19,6 +19,8 @@ model User {
 
   workspaceMembers WorkspaceMember[]
   sessions         Session[]
+  notificationPreferences NotificationPreference?
+  aiRequestLogs    AIRequestLog[]
 
   @@map("users")
 }
@@ -113,5 +115,33 @@ model Session {
   task    Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
 
   @@map("sessions")
+}
+
+model NotificationPreference {
+  id                    String   @id @default(cuid())
+  weeklySummaryEmail    Boolean  @default(true)
+  streakReminderEmail   Boolean  @default(true)
+  sessionFinishedToast  Boolean  @default(true)
+  dailyPrompt           Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}
+
+model AIRequestLog {
+  id           String   @id @default(cuid())
+  requestType  String   // weekly-summary | daily-plan
+  promptTokens Int
+  responseText String?
+  createdAt    DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ai_request_logs")
 }
 
