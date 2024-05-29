@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "db:migrate": "prisma migrate dev",
+    "db:reset": "prisma migrate reset",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\""
   },
   "dependencies": {
     "next": "14.1.0",
@@ -36,6 +40,7 @@
     "prisma": "^5.9.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/nodemailer": "^6.4.14",
-    "tsx": "^4.7.1"
+    "tsx": "^4.7.1",
+    "prettier": "^3.2.5"
   }
 }
