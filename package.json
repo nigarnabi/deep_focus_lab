@@ -2,6 +2,21 @@
   "name": "deep-focus-lab",
   "version": "0.1.0",
   "private": true,
+  "description": "A comprehensive focus session and task management application for knowledge workers",
+  "author": "Nigar Nabi <nigar.nabi01@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nigarnabi/deep-focus-lab.git"
+  },
+  "keywords": [
+    "productivity",
+    "focus-timer",
+    "task-management",
+    "analytics",
+    "pomodoro",
+    "time-tracking"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
