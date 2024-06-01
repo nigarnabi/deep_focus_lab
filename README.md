@@ -2,7 +2,12 @@
 
 A comprehensive focus session and task management application designed for knowledge workers.
 
-## Features
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+
+## ✨ Features
 
 - **Task Management**: Organize work with a lightweight Kanban-style task system
 - **Focus Sessions**: Run Pomodoro-style or custom focus sessions with built-in timers
@@ -11,18 +16,19 @@ A comprehensive focus session and task management application designed for knowl
 - **Multi-Workspace Support**: Manage multiple projects across different workspaces
 - **Email Notifications**: Receive weekly summaries and streak reminders
 
-## Tech Stack
+## 🚀 Quick Start
 
-- **Frontend**: Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS
-- **Backend**: Next.js API Routes, NextAuth.js for authentication
-- **Database**: PostgreSQL with Prisma ORM
-- **AI**: OpenAI GPT-3.5 for summaries and planning
-- **Email**: Nodemailer for notifications
-- **Charts**: Recharts for data visualization
+### Using Docker (Recommended)
 
-## Getting Started
+```bash
+git clone https://github.com/nigarnabi/deep-focus-lab.git
+cd deep_focus_lab
+cp .env.example .env
+# Edit .env with your configuration
+docker-compose up -d
+```
 
-### Prerequisites
+### Manual Installation
 
 - Node.js 18+ and npm
 - PostgreSQL database
