@@ -42,7 +42,7 @@ export default async function DashboardPage() {
         {workspaces.length === 0 ? (
           <div className="bg-white rounded-lg shadow p-6 text-center">
             <p className="text-gray-600 mb-4">
-              You don't have any workspaces yet. Create one to get started!
+              You don&apos;t have any workspaces yet. Create one to get started!
             </p>
             <Link
               href="/dashboard/workspaces/new"

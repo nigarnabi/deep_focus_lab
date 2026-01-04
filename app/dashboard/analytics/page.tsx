@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
 import { format } from 'date-fns'
 
@@ -11,11 +11,7 @@ export default function AnalyticsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [viewType, setViewType] = useState<'daily' | 'weekly'>('daily')
 
-  useEffect(() => {
-    fetchAnalytics()
-  }, [viewType])
-
-  const fetchAnalytics = async () => {
+  const fetchAnalytics = useCallback(async () => {
     setIsLoading(true)
     try {
       const response = await fetch(
@@ -28,7 +24,11 @@ export default function AnalyticsPage() {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [viewType])
+
+  useEffect(() => {
+    fetchAnalytics()
+  }, [viewType, fetchAnalytics])
 
   if (isLoading) {
     return <div className="p-6">Loading analytics...</div>

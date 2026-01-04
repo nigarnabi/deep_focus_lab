@@ -5,13 +5,52 @@ import { getCurrentUser } from '@/lib/auth'
 
 const updateTaskSchema = z.object({
   title: z.string().min(1).optional(),
-  description: z.string().optional(),
+  description: z.string().nullable().optional(),
   priority: z.enum(['low', 'medium', 'high']).optional(),
   status: z.enum(['backlog', 'todo', 'in-progress', 'done']).optional(),
-  dueDate: z.string().optional(),
-  estimateMinutes: z.number().int().positive().optional(),
+  dueDate: z.string().nullable().optional(),
+  estimateMinutes: z.number().int().positive().nullable().optional(),
   labels: z.array(z.string()).optional(),
 })
+
+export async function GET(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const user = await getCurrentUser()
+
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const task = await prisma.task.findFirst({
+      where: {
+        id: params.id,
+        project: {
+          workspace: {
+            members: {
+              some: {
+                userId: user.id,
+              },
+            },
+          },
+        },
+      },
+    })
+
+    if (!task) {
+      return NextResponse.json({ error: 'Task not found' }, { status: 404 })
+    }
+
+    return NextResponse.json(task)
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to fetch task' },
+      { status: 500 }
+    )
+  }
+}
 
 export async function PATCH(
   req: NextRequest,

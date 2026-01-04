@@ -87,9 +87,10 @@ export default async function WorkspacePage({
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {workspace.projects.map((project) => (
-              <div
+              <Link
                 key={project.id}
-                className="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow"
+                href={`/dashboard/projects/${project.id}`}
+                className="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow cursor-pointer"
               >
                 <div className="flex items-start gap-3">
                   <div
@@ -110,7 +111,7 @@ export default async function WorkspacePage({
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
